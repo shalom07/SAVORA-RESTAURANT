@@ -1,0 +1,573 @@
+<!DOCTYPE html >
+<html lang="en">
+    <head>
+         <meta charset="UTF-8">
+         <meta name="viewpoint" content="width=device-width, initial scale=1.0">
+
+         <meta name="description" current="SAVORA-RESTAURANT - Experience exceptional dining handcrafted cuisine and unforgetable momemnts.">
+    
+        <title>SAVORA-RESTAURANT | Fine Dining Experience</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link 
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <!---------SHOPPING CARD DRAWER---------->
+    <div class="cart-overlay" id="cartOverlay">
+        <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+
+            <div class="cart-header">
+                <div>
+                    <p class="section-tag">YOUR SELECTION</p>
+                    <h2>Your Cart</h2>
+                </div>
+
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;;</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">
+                    <span class="empty-cart-icon"></span>
+                    <h3>Your cart is empty</h3>
+                    <p>Discover our signature dishes and add something delicious</p>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+
+                <div class="cart-total">
+                    <span>SubTotal</span>
+                    <strong id="cartSubtotal">Ksh 0</strong>
+                </div>
+
+                <p class="cart-note">Delivery and other charges are calculated at check out .</p>
+
+                <button class="btn btn-primary checkout-btn" id="checkoutButton" disabled>
+                    Proceed to checkout
+                </button>
+            </div>
+        </aside>
+
+        <!--------CHECK OUT MODAL-------->
+        <div class="checkout-modal" id="checkoutModal" aria-hidden="true">
+            <div class="scheckout-panel">
+                <div class="checkoutt-heading">
+                    <div>
+                        <p class="section-tag">SAVORA ORDERING</p>
+                        <h2>Checkout</h2>
+                    </div>
+
+                    <button class="checkout-close" id="checkoutClose" aria-label="Close checkout">
+                        &times;
+                    </button>
+
+                </div>
+
+                <form id="checkoutForm">
+
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" required placeholder="Enter Your Name">
+
+                    <label for="customerPhone">Phone number</label>
+                    <input type="tel" id="customerPhone" required placeholder="e.g. 0712 345 678" pattern="?:\\+254|0)[17][0-9]{8}">
+
+                    <label for="deliveryAddress">Delivery Address</label>
+                    <textarea id="deliveryAddress" rows="3" required placeholder="Enter your delivery location"></textarea>
+
+                    <lable for="paymentMethod">Payment Method</lable>
+                    <select id="paymentMethod" required>
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                        <option value="M-Pesa">M-PESA</option>
+                    </select>
+
+                    <div class="checkout-summary">
+                        <span>Order total</span>
+                        <strong id="checkoutTotal">Ksh 0</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary checkout-btn">
+                        Place Demo Order
+                    </button>
+
+                    <p id="checkoutMessage" role="status"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <body>
+        <!----------NAVIGATION BAR--------->
+        <header class="header" id="header">
+            <nav class="navbar container">
+                <a href="#" class="logo">
+                    SAVORA<span>!</span>
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" arial-label="Toggle navigation" arial-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#menu">Our Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+
+                <div class="nav-action">
+                    <button class="cart-trigger" id="cartTrigger">
+                        <span>Cart</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+
+                    <a href="#reservation" class="nav-button">
+                        Reserve a Table
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        <!------HERO SECTION------>
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content container">
+
+                    <p class="eyebrow">
+                        <span></span>
+                        THE ART OF FINDING DINING
+                    </p>
+
+                    <h1>Where Every<br>
+                    <span>Moment</span>Becomes Extraordinary.</h1>
+
+                    <p class="hero-description">
+                        Discover a world of exceptional flavours,exquisite ingredients and unforgetable dining eperiences.
+                    </p>
+                    
+                    <div class="hero-section">
+                        <a href="#menu"class="btn btn-primary">
+                            Explore Our Menu
+                        </a>
+
+                        <a href="#about" class="btn btn-outline">
+                            Discover Our Story
+                        </a>
+                    </div>
+
+                    <div class="hero-footer">
+                        <div>
+                            <strong>01</strong>
+                            <span>Exceptional Cuisine</span>
+                        </div>
+
+                        <div>
+                            <strong>02</strong>
+                            <span>Premium Experience</span>
+                        </div>
+
+                        <div>
+                            <strong>03</strong>
+                            <span>Unforgetable Moments</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-----------ABOUT SECTION----------->
+            <section class="about section-padding" id="about">
+
+                <div class="container about-grid">
+
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000"
+                        alt="Elegant fine during restaurant experience">
+
+                        <div class="image-label">
+                            <span>THE SAVORA EXPERIENCE</span>
+                        </div>
+                    </div>
+
+                    <div class="about-content">
+
+                        <p class="section-tag">OUR PHILOSOPHY</p>
+
+                        <h2>
+                            A Passion for<br>
+                            <span>Exceptional Taste.</span>
+                        </h2>
+
+                        <p>
+                            At SAVORA, dining is more than just a meal.
+                            It is an experience carefully crafted through
+                            creativity, passion and an appreciation for
+                            exceptional ingredients.
+                        </p>
+
+                        <p>
+                            From the first impression to the final bite,
+                            every detail is designed to make your visit
+                            memorable.
+                        </p>
+
+                        <a href="#menu" class="text-link">
+                            Discover Our Cuisine 'n
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!------------MENU SECTION-------------->
+            <section class="menu-section section-padding" id="menu">
+
+                <div class="container">
+
+                    <div class="section-heading">
+                        <p class="section-tag">A TASTE OF SAVORA</p>
+
+                        <h2>
+                            Our Signature <span>Selections</span>
+                        </h2>
+
+                        <p>
+                            Thoughtfully prepared dishes made to delight every sense
+                        </p>
+                    </div>
+
+                    <div class="menu-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="main">Main Course</button>
+                        <button class="filter-btn" data-filter="starter">Starters</button>
+                        <button class="filter-btn" data-filter="dessert">Desserts</button>
+                    </div>
+
+                    <div class="menu-grid">
+
+                        <article class="food-card" data-category="main">
+
+                            <div class="food-image">
+                                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800"
+                                alt="Grilled premium steak">
+                            </div>
+
+                            <div class="food-info">
+                                <div class="food-title">
+                                    <h3>Signature Grilled Steak</h3>
+                                    <span>Ksh 2,800</span>
+                                </div>
+
+                                <p>
+                                    Premium grilled steak served with
+                                    seasonal vegetables and signature saurce.
+                                </p>
+                            </div>
+                            <button class="add-to-cart" data-id="steak"
+                               data-name="Signature Grilled Steak"
+                               data-price="2800">
+                               Add to Cart<span>+</span>
+                            </button>
+
+                        </article>
+
+                        <article class="food-card" data-category="main">
+
+                            <div class="food-image">
+                                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800"
+                                alt="Fresh gourment pasta">
+                            </div>
+
+                            <div class="food-info">
+                                <div class="food-title">
+                                    <h3>Italian Truffle Pasta</h3>
+                                    <span>Ksh 1,650</span>
+                                </div>
+
+                                <p>
+                                    Fresh pasta with creamy truffle sauce,
+                                    parmesan and aromatic herbs.
+                                </p>
+                            </div>
+                             <button class="add-to-cart" data-id="pasta"
+                               data-name="Italian Truffle Pasta"
+                               data-price="1650">
+                               Add to Cart<span>+</span>
+                            </button>
+
+                        </article>
+
+                        <article class="food-card" data-category="starter">
+
+                            <div class="food-image">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                                alt="Fresh gaurment Pasta">
+                            </div>
+
+                            <div class="food-info">
+                                <div class="food-title">
+                                    <h3>Garden Fresh Salad</h3>
+                                    <span>Ksh 950</span>
+                                </div>
+
+                                <p>
+                                    Fresh garden vegetables, premium
+                                    dressing and carefully selected herbs
+                                </p>
+                            </div>
+                             <button class="add-to-cart" data-id="salad"
+                               data-name="Garden Fresh Salad"
+                               data-price="950">
+                               Add to Cart<span>+</span>
+                            </button>
+
+                        </article>
+
+                        <article class="food-card" data-category="dessert">
+
+                            <div class="food-image">
+                                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800"
+                                alt="Chocholate dessert Cake">
+                            </div>
+
+                            <div class="food-info">
+                                <div class="food-title">
+                                    <h3>Chocholate Indulgence</h3>
+                                    <span>Ksh 850</span>
+                                </div>
+
+                                <p>
+                                    Rich chocholate dessert with a delicate
+                                    cream finish.
+                                </p>
+                            </div>
+                             <button class="add-to-cart" data-id="dessert"
+                               data-name="Chocholate Indulgence"
+                               data-price="850">
+                               Add to Cart<span>+</span>
+                            </button>
+
+                        </article>
+
+                    </div>
+
+                    <div class="menu-bottom">
+                        <a href="#reservation" class="btn btn-primary">
+                            Reserve Your Experience
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-----------PREMIUM FOOD GALLERY--------------->
+            <section class="gallery-section section-padding" id="gallery">
+
+                <div class="container">
+
+                    <div class="section-heading">
+                        <p class="section-tag">VISUAL JOURNEY</p>
+                        <h2>Moments Worth <span>Savouring.</span></h2>
+                        <p>A glipse into the world of SAVORA</p>
+                    </div>
+
+                    <div class="gallery-grid">
+
+                        <div class="gallery-item gallery-large">
+                            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200"
+                            alt="Luxury restaurant interior">
+                            <div class="gallery-caption">
+                               <span>01 / AMBIENCE</span>
+                               <h3>Designed for excellence</h3>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+                              alt="Freshly prepared food">
+                            <div class="gallery-caption">
+                               <span>02 / FRESHNESS</span>
+                               <h3>Fresh Ingredients</h3>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=900"
+                            alt="Italian Pasta">
+                            <div class="gallery-caption">
+                                <span>03 / CURLINARY ART</span>
+                                <h3>Crafted with Passion</h3>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900"
+                            alt="Elegant dessert">
+                            <div class="gallery-caption">
+                                <span>04 / DESSERT</span>
+                                <h3>Sweet Perfection</h3>
+                            </div>
+                        </div>
+
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800"
+                              alt="Fine dining presentation">
+                              <div class="gallery-caption">
+                                <span>05 / EXPERIENCE</span>
+                                <h3>Beyond Expectation</h3>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+
+            <!----------EXPERIENCE BANNER------------>
+            <scetion class="experience" id="gallery">
+
+                <div class="experience-overlay"></div>
+
+                <div class="experience-content container">
+
+                    <p class="section-tag">MORE THAN JUST DINING</p>
+
+                    <h2>
+                        Crafted with Passion.<br>
+                        Served with Excellence
+                    </h2>
+
+                    <a href="#reservation" class="btn btn-primary">
+                        Experience SAVORA
+                    </a>
+
+                </div>
+
+            </scetion>
+
+            <!------------RESERVATION SECTION------------->
+            <section class="reservation section-padding" id="reservation">
+
+                <div class="container reservation-content">
+
+                    <div>
+                        <p class="section-tag">YOUR TABLE AWAITS</p>
+
+                        <h2>
+                            Make Your<br>
+                            <span>Reservation</span>
+                        </h2>
+
+                        <p>
+                            Join us for an unforgettable dinind experience.
+                            We look forward to welcoming you.
+                        </p>
+                    </div>
+
+                    <form class="reservation-form"id=reservation>
+
+                        <input type="text" id="guestname" placeholder="Your Full Name" required>
+                        <input type="email" id="guestemail" placeholder="Your Email address" required>
+                        
+                        <div class="form-row">
+
+                            <input type="date" id="bookingDate" required>
+
+                            <select id="guestCount" required>
+                                <option value="">Guests</option>
+                                 <option value="1">1 Guests</option>
+                                 <option value="2">2 Guests</option>
+                                 <option value="3">3 Guests</option>
+                                 <option value="4">4 Guests</option>
+                                 <option value="5">5 Guests</option>
+                                 <option value="6">6 Guests</option>
+                                 <option value="7">7 Guests</option>
+                                 <option value="8">8 Guests</option>
+                            </select>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Request Reservation
+                        </button>
+
+                        <p id="forMessage" class="form-message" role="status"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+         <!--------GALLERY LIGHTBOX-------------->
+
+            <div class="lightbox" id="lightbox" aria-hidden="true">
+
+                <button class="lightbox-close" id="lightboxClose"
+                    arial-label="Class image viewer">&times;</button>
+
+                <button class="loghtbox-prev" id="lightboxPrev"
+                    aria-label="Previous image">&#10094;</button>
+                
+                
+                <img src="" alt="Expanded restaurant gallery image" id="lightboxImage">
+
+                <button class="lightbox-next" id="lightboxNext"
+                   aria-label="Next image">&#10095;</button>
+
+                <p id="lightboxCounter"></p>
+
+            </div>
+        <!---------FOOTER---------->
+        <footer class="footer">
+
+            <div class="container footer-content">
+
+                <div>
+                    <a href="#" class="logo">
+                        SAVORA<span>.</span>
+                    </a>
+
+                    <p>
+                        Exceptional cuisine. Extraordinary experiences.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">Our Story</a>
+                    <a href="#menu">Menu</a>
+                    <a href="reservation">Reservations</a>
+                </div>
+
+                <p class="copyright">
+                    @ <span id="year"></span>SAVORA RESTAURANT
+                    All rights reserved
+                </p>
+
+            </div>
+
+        </footer>
+
+        
+
+        <script src="script.js"></script>
+
+    </body>
+</html>
+
